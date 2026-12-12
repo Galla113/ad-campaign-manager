@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 class Campaign extends Model
@@ -17,5 +18,10 @@ class Campaign extends Model
             'start_date' => 'date',
             'end_date' => 'date',
         ];
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
     }
 }
