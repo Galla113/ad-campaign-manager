@@ -45,4 +45,16 @@ class Screen extends Model
 
         return $this->slots - $maxOccupied;
     }
+
+    public function artProblem(int $width, int $height): ?string {
+        if($width * $this->height !== $height * $this->width){
+            return 'El arte no tiene la misma proporción que la pantalla.';
+        }
+
+        if($width < $this->width || $height < $this->height) {
+            return 'La resolución del arte es menor a lo requerido en la pantalla.';
+        }
+
+        return null;
+    }
 }
