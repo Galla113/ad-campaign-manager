@@ -24,4 +24,9 @@ class Campaign extends Model
     {
         return $this->hasMany(Booking::class);
     }
+
+    public function days(): int
+    {
+        return (int) $this->start_date->diffInDays($this->end_date) + 1;
+    }
 }
