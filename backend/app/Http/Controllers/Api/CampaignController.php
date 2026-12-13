@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreCampaignRequest;
 use App\Http\Resources\CampaignResource;
 use App\Models\Campaign;
+use App\Http\Resources\ScreenResource;
+use App\Models\Screen;
 
 class CampaignController extends Controller
 {
@@ -27,5 +29,23 @@ class CampaignController extends Controller
     public function show(Campaign $campaign)
     {
         return new CampaignResource($campaign);
+    }
+
+    public function availableScreens(Campaign $campaign)
+    {
+        $start = $campaign->start_date->toDateString();
+        $end = $campaign->end_date->toDateString();
+
+        $screens = Screen::orderBy('country')
+            ->orderBy('city')
+            ->orderBy('name')
+            ->get()
+            ->map(function ($screen) use ($start, $end) {
+                $screen->free_slots = $screen->freeSlots($start, $end);
+
+                return $screen;
+            });
+
+        return ScreenResource::collection($screens);
     }
 }

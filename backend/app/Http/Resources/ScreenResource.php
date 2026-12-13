@@ -25,6 +25,8 @@ class ScreenResource extends JsonResource
             'resolution' => $this->width . 'x' . $this->height,
             'slots' => $this->slots,
             'daily_price' => (float) $this->daily_price,
+
+            'free_slots' => $this->whenHas('free_slots'),
         ];
     }
 }
