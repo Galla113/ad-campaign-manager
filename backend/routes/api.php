@@ -11,3 +11,5 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/screens', [ScreenController::class, 'index']);
 Route::post('/campaigns', [CampaignController::class, 'store']);
+Route::get('/campaigns', [CampaignController::class, 'index']);
+Route::get('/campaigns/{campaign}', [CampaignController::class, 'show']);

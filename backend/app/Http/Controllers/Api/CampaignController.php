@@ -16,4 +16,16 @@ class CampaignController extends Controller
 
         return new CampaignResource($campaign);
     }
+
+    public function index()
+    {
+        return CampaignResource::collection(
+            Campaign::orderByDesc('start_date')->get()
+        );
+    }
+
+    public function show(Campaign $campaign)
+    {
+        return new CampaignResource($campaign);
+    }
 }
