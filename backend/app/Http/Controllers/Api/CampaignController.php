@@ -28,6 +28,8 @@ class CampaignController extends Controller
 
     public function show(Campaign $campaign)
     {
+        $campaign->load('bookings.screen');
+
         return new CampaignResource($campaign);
     }
 

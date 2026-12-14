@@ -21,6 +21,11 @@ class CampaignResource extends JsonResource
             'start_date' => $this->start_date->toDateString(),
             'end_date' => $this->end_date->toDateString(),
             'days' => $this->days(),
+            'bookings' => BookingResource::collection($this->whenLoaded('bookings')),
+            'total_price' => $this->when(
+                $this->relationLoaded('bookings'),
+                fn () => (float) $this->bookings->sum('total_price')
+            ),
         ];
     }
 }
