@@ -9,6 +9,7 @@ use App\Http\Resources\CampaignResource;
 use App\Models\Campaign;
 use App\Http\Resources\ScreenResource;
 use App\Models\Screen;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class CampaignController extends Controller
 {
@@ -49,5 +50,15 @@ class CampaignController extends Controller
             });
 
         return ScreenResource::collection($screens);
+    }
+
+    public function report(Campaign $campaign)
+    {
+        $campaign->load('bookings.screen');
+
+        $pdf = Pdf::loadView('reports.campaign', ['campaign' => $campaign])
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->download('campana-' . $campaign->id . '.pdf');
     }
 }

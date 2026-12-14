@@ -16,3 +16,4 @@ Route::get('/campaigns', [CampaignController::class, 'index']);
 Route::get('/campaigns/{campaign}', [CampaignController::class, 'show']);
 Route::get('/campaigns/{campaign}/available-screens', [CampaignController::class, 'availableScreens']);
 Route::post('/campaigns/{campaign}/bookings', [BookingController::class, 'store']);
+Route::get('/campaigns/{campaign}/report', [CampaignController::class, 'report']);
