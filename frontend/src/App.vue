@@ -1,11 +1,17 @@
-<script setup></script>
+<script setup>
+import { RouterLink, RouterView } from 'vue-router'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
-</template>
+  <header class="topbar">
+    <strong>Gestor de campañas</strong>
+    <nav>
+      <RouterLink to="/">Inventario</RouterLink>
+      <RouterLink to="/campaigns">Campañas</RouterLink>
+    </nav>
+  </header>
 
-<style scoped></style>
+  <main class="container">
+    <RouterView />
+  </main>
+</template>
