@@ -45,7 +45,12 @@ Editar el archivo `.env` y escribir la contraseña del root MySQL en `DB_PASSWOR
 
 **3.1. Migración de datos de php a Mysql e inicialización del servidor php**
 
+Los datos de ejemplo que necesita, ya se encuentra en la carpeta de Seeders. Lo unico que debe hacer es ejecutar estos comandos uno por uno dentro de la carpeta del backend.
+
+En el caso de las imagenes de prueba, se encontraran en la carpeta de "Sample-arts", y de no ser el caso, se encontraran en su correo tambíen, por si no aparecen en el proyecto.
+
 ```bash
+cd .\ad-campaign-manager\backend\
 php artisan migrate:fresh --seed
 php artisan storage:link
 php artisan serve
