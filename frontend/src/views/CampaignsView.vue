@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { apiGet, apiPost, apiUrl } from "../api";
+import { formatDate } from "../format";
 
 const fields = [
 	{ key: "client", label: "Cliente", type: "text" },
@@ -17,11 +18,6 @@ const form = ref({ client: "", name: "", start_date: "", end_date: "" });
 const saving = ref(false);
 const formError = ref("");
 const fieldErrors = ref({});
-
-function formatDate(value) {
-	const [year, month, day] = value.split("-");
-	return `${day}/${month}/${year}`;
-}
 
 async function loadCampaigns() {
 	loading.value = true;
@@ -103,7 +99,11 @@ onMounted(loadCampaigns);
 				<tbody>
 					<tr v-for="campaign in campaigns" :key="campaign.id">
 						<td>{{ campaign.client }}</td>
-						<td>{{ campaign.name }}</td>
+						<td>
+							<RouterLink class="link" :to="`/campaigns/${campaign.id}`">{{
+								campaign.name
+							}}</RouterLink>
+						</td>
 						<td>{{ formatDate(campaign.start_date) }}</td>
 						<td>{{ formatDate(campaign.end_date) }}</td>
 						<td class="right">{{ campaign.days }}</td>
